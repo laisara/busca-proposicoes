@@ -13,6 +13,9 @@ CREATE TABLE IF NOT EXISTS proposicoes (
 );
 
 
+CREATE EXTENSION IF NOT EXISTS vector;
 
+ALTER TABLE proposicoes
+    ADD COLUMN IF NOT EXISTS embedding vector(384);
 
 
