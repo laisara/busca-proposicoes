@@ -33,6 +33,9 @@ ON CONFLICT (id) DO UPDATE SET
     ementa = EXCLUDED.ementa,
     data_apresentacao = EXCLUDED.data_apresentacao,
     ano_referencia = EXCLUDED.ano_referencia,
+    embedding = CASE
+        WHEN proposicoes.ementa_referencia IS DISTINCT FROM EXCLUDED.ementa_referencia
+        THEN NULL ELSE proposicoes.embedding END,
     ementa_referencia = EXCLUDED.ementa_referencia,
     origem_texto = EXCLUDED.origem_texto
 """
